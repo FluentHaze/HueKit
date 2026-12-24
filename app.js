@@ -91,15 +91,6 @@ function createPalette(hex, scheme) {
     : hslToHex(h + offset, s, clamp(l + lightnessOffsets[index], 17, 83)));
 }
 
-function readableInk(hex) {
-  const linear = hexToRgb(hex).map((channel) => {
-    const value = channel / 255;
-    return value <= 0.04045 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4;
-  });
-  const luminance = 0.2126 * linear[0] + 0.7152 * linear[1] + 0.0722 * linear[2];
-  return luminance > 0.18 ? "#152238" : "#FFFFFF";
-}
-
 function setError(message) {
   colorControl.classList.toggle("is-invalid", Boolean(message));
   hexInput.setAttribute("aria-invalid", message ? "true" : "false");
